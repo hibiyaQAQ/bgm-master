@@ -1,0 +1,20 @@
+name = "bangumi-master-room"
+main = "src/index.ts"
+compatibility_date = "2024-12-01"
+
+# 默认部署到 *.workers.dev
+# 自定义域名可在 Cloudflare 控制台配置 Routes
+
+[durable_objects]
+bindings = [
+  { name = "ROOM_HUB", class_name = "RoomHub" },
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["RoomHub"]
+
+# 题库数据来源：指向已部署的 Netlify 站点的 /data/galgame_list.json
+# 通过 `wrangler secret put SEED_URL` 或 wrangler.toml 的 [vars] 配置
+# [vars]
+# SEED_URL = "https://your-netlify-site/data/galgame_list.json"
